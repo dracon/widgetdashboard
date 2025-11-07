@@ -1,0 +1,197 @@
+:root {
+  /* Light Theme Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-widget: #ffffff;
+  --text-primary: #213547;
+  --text-secondary: #646cff;
+  --border-color: #ddd;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --hover-bg: #f0f0f0;
+}
+
+
+/* File: `src/style.css` - changes to fix dark theme for widget selector */
+
+/* Replace existing dark-theme block so variables live on the root element */
+:root[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-widget: #242424;
+    --text-primary: #e0e0e0;
+    --text-secondary: #8b92ff;
+    --border-color: #444;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --hover-bg: #333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+  min-height: 100vh;
+  background-color: var(--bg-secondary);
+}
+
+/* GridStack Styles */
+.grid-stack-item-content {
+  background-color: var(--bg-widget);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow);
+  padding: 1rem;
+  overflow: auto;
+  transition: all 0.3s ease;
+}
+
+.grid-stack-item-content:hover {
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+/* Widget Styles */
+.widget {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.widget-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.widget-remove {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.widget-remove:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Button Styles */
+button {
+  background-color: var(--text-secondary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  background-color: var(--bg-widget);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  font-weight: 600;
+  background-color: var(--hover-bg);
+}
+
+tr:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Make select controls and any widget selector use theme variables */
+select,
+.widget-selector,
+.widget select,
+.widget .selector {
+  background-color: var(--bg-widget);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  outline: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+select option {
+  background-color: var(--bg-widget);
+  color: var(--text-primary);
+}
+
+/* Ensure remove button and other small controls remain visible in dark mode */
+.widget-remove {
+  color: var(--text-primary);
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+.theme-toggle,
+button,
+button.primary {
+  background-color: var(--text-secondary);
+  color: #fff;
+  border: 1px solid transparent;
+}
