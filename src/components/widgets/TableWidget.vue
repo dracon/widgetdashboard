@@ -34,7 +34,6 @@ defineProps({
 
 .widget-content h3 {
   margin: 0 0 15px 0;
-  color: #333;
   font-size: 18px;
 }
 
